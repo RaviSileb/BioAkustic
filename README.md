@@ -69,3 +69,46 @@ BioAkustic/
 MVP 0.1.0: interní mikrofon, heuristika + připravený BirdNET loader, historie,
 USB detekce. Další fáze (192/384 kHz UAC2 záznam, savčí modely, S Pen anotace,
 infrazvuk) viz `BioAkustic_S23Ultra.md` §9.
+
+---
+
+## Technické informace
+
+_Doplněno při auditu dokumentace 2026-12-14 (automaticky ověřeno ze stromu repozitáře, jazyků a workflow). Původní text výše zůstal zachován._
+
+- **Repozitář:** [RaviSileb/BioAkustic](https://github.com/RaviSileb/BioAkustic) · viditelnost PUBLIC · poslední push 2026-12-09
+- **Jazyky:** Kotlin 129404 B
+- **Velikost:** 61 souborů · 3 commitů (včetně datových snapshotů, pokud jde o datový repo)
+- **CI:** žádný GitHub Actions workflow v repu
+
+### Struktura
+
+```text
+.gitignore
+BioAkustic.md
+BioAkustic_S23Ultra.md
+CHANGELOG.md
+README.md
+android
+docs
+```
+
+### Build a spuštění
+
+```bash
+./gradlew assembleDebug   # debug APK (případně modul dle struktury repa)
+./gradlew testDebugUnitTest
+```
+Instalace na zařízení: `adb install -r app/build/outputs/apk/debug/app-debug.apk` (cestu ověř podle modulu).
+
+### Testy
+
+V repu je 4 testovacích souborů. Spuštění: `./gradlew testDebugUnitTest` (unit) a dle potřeby `connectedDebugAndroidTest`.
+
+### Konfigurace a bezpečnost
+
+Tajné hodnoty (API klíče, hesla, signing) nikdy nepatří do gitu — používej proměnné prostředí, `.env` mimo repo (vzor `.env.example`, pokud existuje), GitHub Secrets v CI a na Androidu Android Keystore. Konkrétní proměnné hledej v konfiguračních souborech repa.
+
+### Související repozitáře
+
+Přehled všech repozitářů účtů IvarBeIis a RaviSileb, srovnání vývoje a kuchařka: [RaviSileb/seznam_repo](https://github.com/RaviSileb/seznam_repo).
